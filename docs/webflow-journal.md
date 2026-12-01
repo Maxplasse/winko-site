@@ -102,3 +102,12 @@ Les listes CMS n'avaient ni filtre ni tri : Webflow affichait les items les plus
 - Profils (Entreprises) : Consentement de diffusion = activé, tri Ordre, 4 items.
 - Logos (Accueil, Pro) : Accord de diffusion = activé, tri Ordre. Témoignages (Accueil, Pro) : tri Ordre. Les deux listes de chaque bandeau défilant (originale + copie aria-hidden) ont les mêmes réglages.
 - Règle : toute nouvelle Collection List doit reprendre le filtre et le tri documentés en tête du composant.
+
+### Site UK « WINKO UK » (01/12)
+Duplication du site FR (id `6b0e87ed0581ab903f2ffaca`), traduit et adapté en anglais britannique : mêmes composants, classes et CMS.
+- **Slugs** : `/retail/professionals`, `/retail/businesses`, `/contact` (ancres `#recruter` / `#mission` inchangées, le script en dépend), `/thank-you`, `/legal-notice`, `/privacy-policy`, `/cookie-policy`, `/terms`, `/page-not-found`. Titres et SEO traduits. Liens internes (Navbar, Footer, S02, défauts S01/S09, 404, onglets légaux) et redirections des formulaires (`/thank-you`) mis à jour ; attributs `href` personnalisés obsolètes supprimés.
+- **Store** : App Store `https://apps.apple.com/gb/app/id6785553304` (Google Play inchangé). QR code App Store UK : `public/images/shared/qr-app-store-gb.svg` (asset UK), dans la popup app et la carte Contact. Embed « Scripts » UK : `STORES.ios` en gb, sélecteur `/app/id6785553304` (fr et gb), libellés `Open menu` / `Close menu`, compte à rebours `D-xx`.
+- **Formulaires** : placeholders et options non modifiables par l'API (attribut réservé) → champs recréés (même `name` : prenom, nom, email, entreprise, objet, pays, message, magasins). Pays par défaut : United Kingdom.
+- **Adaptations** : « missions » → *shifts* ; Paris → London (FAQ, exemples de missions : London W1, Manchester) ; notes au point décimal (4.8) ; métiers non genrés (champ « nom féminin » = nom).
+- **Légal** : Legal notice et Privacy policy = traduction des textes FR (ARIANE, CNIL, droit français) avec la mention « UK version to be reviewed by the DPO » sur la privacy policy ; Cookie policy et Terms : placeholders.
+- **Placeholders** : « [to be confirmed] », « [Answer to be written] », « First name L. » (équivalents UK des placeholders FR).
