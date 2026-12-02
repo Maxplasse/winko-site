@@ -3,11 +3,10 @@
 Liste établie le 02/12/2026. Les points 1 et 2 conditionnent la mise en ligne, le point 3 la crédibilité ; 4 à 6 peuvent avancer en parallèle.
 
 ## 1. Juridique (bloquant) · DPO / juridique Manpower UK
-- Entité éditrice UK (Companies House, siège, TVA GB) au lieu d'ARIANE SAS (RCS Nanterre, TVA FR).
-- Statut d'agence : Conduct of Employment Agencies Regulations 2003, Agency Workers Regulations 2010 ; pas de « garant financier » (art. L1251-49) ni de « directeur de la publication ».
-- Privacy policy : UK GDPR + DPA 2018, ICO (au lieu de RGPD, loi Informatique et Libertés, CNIL), contact DPO UK ; données (NI number, sort code, right to work au lieu de n° sécu, SIRET, RIB, RQTH, France Travail) ; durées (HMRC 6 ans au lieu de 10 ans Code de commerce ; pas de directives post-mortem) ; transferts UK ↔ UE / US (adequacy, IDTA).
-- CGU : modèle contractuel UK (agency worker / umbrella / self-employed), droit et juridiction applicables ; « Rosk France » (art. 12) à vérifier.
-- Cookie policy : PECR / ICO, bandeau de consentement.
+Tous les contenus juridiques du site UK sont aujourd'hui des traductions des textes français (droit français, société française) ou des placeholders. **Ils sont à faire rédiger ou revalider intégralement pour le UK par le juridique**, sans partir de notre traduction :
+- Legal notice, Privacy policy, Cookie policy, Terms (CGU) ;
+- mentions de consentement sous les formulaires et bandeau cookies ;
+- tout contenu qui engage juridiquement Winko (FAQ sur le statut d'agence, promesses de paiement, etc.).
 
 ## 2. Modèle opérationnel · Winko
 - Paiement en 72 h tenable au UK ? Statut des professionnels ? Entité qui porte contrats et paie (« Winko by Manpower » = ManpowerGroup UK ?).
@@ -25,7 +24,7 @@ Liste établie le 02/12/2026. Les points 1 et 2 conditionnent la mise en ligne, 
 - **Panneau 3D du hero d'accueil** : textes « Vente » et « Trouver une mission. » incrustés dans la vidéo (`public/videos/panneau-scroll.mp4`, reprise de winko.io) → version UK « Retail » / « Find a shift. » à produire (voir journal).
 
 ## 5. Formulaires et données
-- Destination des formulaires et portail HubSpot UK ; options Subject / Number of stores ; pays (Ireland ?) ; mention RGPD sous les formulaires ; e-mail partenariat (marketing@winko.io).
+- Destination des formulaires et portail HubSpot UK ; options Subject / Number of stores ; pays (Ireland ?) ; e-mail partenariat (marketing@winko.io).
 
 ## 6. Technique et marque
 - Domaine UK et hreflang FR ↔ UK ; comptes réseaux sociaux UK ; SEO UK (mots-clés).
