@@ -1,0 +1,258 @@
+<!doctype html>
+<!--
+  Panneau de signalisation Winko (hero de l'accueil), reconstruit en 3D (Three.js) pour produire une vidéo par langue.
+  Paramètres d'URL : t1 (panneau bleu vertical), t2 (panneau blanc, « | » = retour à la ligne), frames (nombre d'images).
+  window.renderFrame(i) dessine l'image i (rotation complète sur « frames » images). Rendu : voir render.mjs.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Panneau Winko 3D</title>
+<style>
+  @font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-latin.woff2") format("woff2"); }
+  html, body { margin: 0; background: #fff; }
+  canvas { display: block; }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const params = new URLSearchParams(location.search);
+const T1 = params.get('t1') || 'Vente';
+const T2 = (params.get('t2') || 'Trouver|une|mission.').split('|');
+const FRAMES = Number(params.get('frames') || 265);
+const W = 1192, H = 1080;
+
+const BLUE = '#2350e6', BLUE_LIGHT = '#3d66ee', WHITE = '#ffffff';
+const PHOTOS = ['profil-karim', 'profil-melissande', 'profil-ines', 'profil-lea']
+  .map((n) => `/public/images/entreprises/${n}.jpg`);
+
+await document.fonts.load('200px "Instrument Serif"');
+
+// ---------- Rendu ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(2);
+renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(WHITE);
+const camera = new THREE.PerspectiveCamera(32, W / H, 0.1, 100);
+camera.position.set(-1.4, -3.2, 15.2);
+camera.lookAt(-0.85, 3.2, 0);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8dcea, 2.1));
+const key = new THREE.DirectionalLight(0xffffff, 1.4);
+key.position.set(-4, 6, 10);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xffffff, 0.6);
+rim.position.set(6, -2, -6);
+scene.add(rim);
+
+// ---------- Outils ----------
+function roundedShape(w, h, r) {
+  const s = new THREE.Shape();
+  const x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y);
+  s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  return s;
+}
+// Plaque arrondie avec épaisseur ; faces avant / arrière texturées (UV normalisés sur la plaque).
+function plate(w, h, depth, r, edgeColor, front, back) {
+  const g = new THREE.Group();
+  const shape = roundedShape(w, h, r);
+  const body = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 12 }),
+    new THREE.MeshStandardMaterial({ color: edgeColor, roughness: 0.55, metalness: 0.05 }));
+  body.position.z = -depth / 2;
+  g.add(body);
+  const faceGeo = () => {
+    const geo = new THREE.ShapeGeometry(shape, 12);
+    const uv = geo.attributes.uv, pos = geo.attributes.position;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / w + 0.5, pos.getY(i) / h + 0.5);
+    return geo;
+  };
+  const mat = (tex) => new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6, metalness: 0.02 });
+  const f = new THREE.Mesh(faceGeo(), mat(front)); f.position.z = depth / 2 + 0.002; g.add(f);
+  const b = new THREE.Mesh(faceGeo(), mat(back)); b.position.z = -depth / 2 - 0.002; b.rotation.y = Math.PI; g.add(b);
+  return g;
+}
+function canvasTexture(wPx, hPx, draw) {
+  const c = document.createElement('canvas'); c.width = wPx; c.height = hPx;
+  draw(c.getContext('2d'), wPx, hPx);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+// Motif discret des panneaux (petits rectangles arrondis en quinconce, comme l'original).
+function pattern(ctx, w, h, color, alpha) {
+  ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color;
+  const cw = w / 14, ch = cw * 0.4;
+  for (let row = 0, y = 0; y < h; row++, y += ch * 1.5) {
+    for (let x = (row % 2) * cw / 2 - cw / 2; x < w; x += cw) {
+      ctx.beginPath(); ctx.roundRect(x + cw * 0.08, y, cw * 0.84, ch, ch / 2); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+async function svgImage(name, color) {
+  const txt = await (await fetch(`/public/images/shared/${name}.svg`)).text();
+  const svg = txt.replace(/fill="[^"]*"/, `fill="${color}"`);
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await img.decode();
+  return img;
+}
+async function loadImage(src) { const i = new Image(); i.src = src; await i.decode(); return i; }
+
+// ---------- Mât ----------
+const pole = new THREE.Group();
+scene.add(pole);
+const POLE_W = 0.26, POLE_TOP = 7.2, POLE_BOTTOM = -9;
+const poleTex = canvasTexture(64, 2048, (ctx, w, h) => {
+  ctx.fillStyle = '#e4e6ee'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#7d8294';
+  for (let y = 10; y < h; y += 26) { ctx.beginPath(); ctx.arc(w / 2, y, 4, 0, Math.PI * 2); ctx.fill(); }
+});
+poleTex.wrapT = THREE.RepeatWrapping; poleTex.repeat.set(1, 3);
+const mast = new THREE.Mesh(new THREE.BoxGeometry(POLE_W, POLE_TOP - POLE_BOTTOM, POLE_W),
+  new THREE.MeshStandardMaterial({ map: poleTex, roughness: 0.35, metalness: 0.35 }));
+mast.position.y = (POLE_TOP + POLE_BOTTOM) / 2;
+pole.add(mast);
+// Bras d'éclairage et tête de lampe.
+const armMat = new THREE.MeshStandardMaterial({ color: 0xe6e8f0, roughness: 0.35, metalness: 0.3 });
+const armCurve = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(0, POLE_TOP - 0.4, 0), new THREE.Vector3(0, POLE_TOP + 0.15, -0.1),
+  new THREE.Vector3(0, POLE_TOP + 0.35, -0.6), new THREE.Vector3(0, POLE_TOP + 0.38, -1.15)]);
+pole.add(new THREE.Mesh(new THREE.TubeGeometry(armCurve, 32, 0.11, 12), armMat));
+const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.2, 0.7), armMat);
+lamp.position.set(0, POLE_TOP + 0.38, -1.45);
+pole.add(lamp);
+
+// ---------- Panneau bleu vertical (texte t1) ----------
+const A_W = 1.35, A_H = 4.4;
+const aFront = canvasTexture(540, 1760, (ctx, w, h) => {
+  ctx.fillStyle = BLUE; ctx.fillRect(0, 0, w, h);
+  pattern(ctx, w, h, BLUE_LIGHT, 0.35);
+  ctx.save(); ctx.translate(w * 0.5, h * 0.9); ctx.rotate(-Math.PI / 2);
+  ctx.fillStyle = WHITE; ctx.textBaseline = 'middle';
+  let size = 300; ctx.font = `${size}px "Instrument Serif"`;
+  while (ctx.measureText(T1).width > h * 0.78) { size -= 8; ctx.font = `${size}px "Instrument Serif"`; }
+  ctx.fillText(T1, 0, 0);
+  ctx.restore();
+});
+const aBack = canvasTexture(540, 1760, (ctx, w, h) => {
+  ctx.fillStyle = BLUE; ctx.fillRect(0, 0, w, h);
+  pattern(ctx, w, h, BLUE_LIGHT, 0.35);
+  ctx.save(); ctx.translate(w * 0.5, h * 0.9); ctx.rotate(-Math.PI / 2);
+  ctx.fillStyle = WHITE; ctx.textBaseline = 'middle';
+  let size = 300; ctx.font = `${size}px "Instrument Serif"`;
+  while (ctx.measureText(T1).width > h * 0.78) { size -= 8; ctx.font = `${size}px "Instrument Serif"`; }
+  ctx.fillText(T1, 0, 0);
+  ctx.restore();
+});
+const signA = plate(A_W, A_H, 0.09, 0.16, 0x1d43c8, aFront, aBack);
+signA.position.set(POLE_W / 2 + A_W / 2 + 0.03, POLE_TOP - 0.5 - A_H / 2, 0);
+pole.add(signA);
+
+// ---------- Panneau bleu carré (pictos) ----------
+const B_W = 2.0, B_H = 2.4;
+const [icoShop, icoBag, icoCard, icoCal] = await Promise.all([
+  svgImage('picto-magasin', WHITE), svgImage('picto-specialisation', WHITE),
+  svgImage('picto-fiabilite', WHITE), svgImage('picto-planning', WHITE)]);
+const bFace = (i1, i2) => canvasTexture(800, 960, (ctx, w, h) => {
+  ctx.fillStyle = BLUE; ctx.fillRect(0, 0, w, h);
+  pattern(ctx, w, h, BLUE_LIGHT, 0.3);
+  ctx.drawImage(i1, w * 0.58, h * 0.26, 210, 210);
+  ctx.drawImage(i2, w * 0.58, h * 0.52, 210, 210);
+});
+const signB = plate(B_W, B_H, 0.09, 0.2, 0x1d43c8, bFace(icoShop, icoBag), bFace(icoCard, icoCal));
+const bPivot = new THREE.Group();
+bPivot.position.set(0, POLE_TOP - 3.15, 0);
+bPivot.rotation.y = -Math.PI / 2 - 0.55;
+signB.position.set(POLE_W / 2 + B_W / 2 + 0.03, 0, 0);
+bPivot.add(signB);
+pole.add(bPivot);
+
+// ---------- Panneau blanc (texte t2) ----------
+const C_W = 2.2, C_H = 2.3;
+const cText = (ctx, w, h, color) => {
+  ctx.fillStyle = color; ctx.textBaseline = 'alphabetic';
+  // Taille : le bloc de texte occupe ~55 % de la hauteur (2 ou 3 lignes), plafonné par la largeur.
+  let size = Math.min(h * 0.62 / T2.length, h * 0.24); ctx.font = `${size}px "Instrument Serif"`;
+  const widest = () => Math.max(...T2.map((l) => ctx.measureText(l).width));
+  while (widest() > w * 0.78) { size -= 4; ctx.font = `${size}px "Instrument Serif"`; }
+  const lh = size * 0.86;
+  T2.forEach((l, i) => ctx.fillText(l, w * 0.12, h * 0.12 + size * 0.8 + i * lh));
+};
+const cFront = canvasTexture(880, 920, (ctx, w, h) => {
+  ctx.fillStyle = WHITE; ctx.fillRect(0, 0, w, h);
+  const g = ctx.createLinearGradient(0, h * 0.6, 0, h); g.addColorStop(0, 'rgba(225,229,240,0)'); g.addColorStop(1, 'rgba(225,229,240,1)');
+  ctx.fillStyle = g; ctx.fillRect(0, h * 0.6, w, h * 0.4);
+  pattern(ctx, w, h, '#d6dbea', 0.18);
+  cText(ctx, w, h, BLUE);
+});
+const cBack = canvasTexture(880, 920, (ctx, w, h) => {
+  ctx.fillStyle = WHITE; ctx.fillRect(0, 0, w, h);
+  const circle = () => { ctx.beginPath(); ctx.arc(w * 0.95, h * 0.95, w * 0.62, 0, Math.PI * 2); };
+  ctx.fillStyle = BLUE; circle(); ctx.fill();
+  cText(ctx, w, h, BLUE);
+  ctx.save(); circle(); ctx.clip(); cText(ctx, w, h, WHITE); ctx.restore();
+});
+const signC = plate(C_W, C_H, 0.09, 0.2, 0xc9cede, cFront, cBack);
+const cPivot = new THREE.Group();
+cPivot.position.set(0, POLE_TOP - 6.55, 0);
+cPivot.rotation.y = Math.PI - 0.12;
+signC.position.set(POLE_W / 2 + C_W / 2 + 0.03, 0, 0);
+signC.rotation.y = Math.PI;
+cPivot.add(signC);
+pole.add(cPivot);
+
+// ---------- Cartes photo (apparaissent pendant la rotation) ----------
+const cards = [];
+const photos = await Promise.all(PHOTOS.map(loadImage));
+const cardDefs = [
+  { angle: 2.6, radius: 3.6, y: 4.6, appear: 0.18 },
+  { angle: 0.9, radius: 3.4, y: 3.2, appear: 0.28 },
+  { angle: 4.3, radius: 3.0, y: -0.6, appear: 0.22 },
+  { angle: -0.4, radius: 3.8, y: 1.0, appear: 0.34 }];
+cardDefs.forEach((d, i) => {
+  const img = photos[i];
+  const tex = canvasTexture(560, 600, (ctx, w, h) => {
+    const s = Math.max(w / img.width, h / img.height);
+    ctx.drawImage(img, (w - img.width * s) / 2, (h - img.height * s) / 2, img.width * s, img.height * s);
+  });
+  const card = plate(1.9, 2.0, 0.05, 0.28, 0xf2f3f7, tex, tex);
+  const holder = new THREE.Group();
+  holder.position.set(Math.sin(d.angle) * d.radius, d.y, Math.cos(d.angle) * d.radius);
+  holder.rotation.y = d.angle;
+  holder.add(card);
+  pole.add(holder);
+  cards.push({ holder, card, ...d });
+});
+
+// ---------- Animation ----------
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+window.renderFrame = (i) => {
+  const p = i / (FRAMES - 1);
+  pole.rotation.y = p * Math.PI * 2;
+  cards.forEach((c) => {
+    const s = smooth(c.appear, c.appear + 0.14, p) * (1 - smooth(0.78, 0.9, p));
+    c.card.scale.setScalar(Math.max(0.0001, s));
+    c.holder.visible = s > 0.001;
+  });
+  renderer.render(scene, camera);
+  return true;
+};
+window.renderFrame(Number(params.get('frame') || 0));
+window.sceneReady = true;
+</script>
+</body>
+</html>

@@ -5,6 +5,7 @@ import S01Hero from '../components/sections/S01Hero.astro';
 import S05bValues from '../components/sections/S05bValues.astro';
 import S26Logos from '../components/sections/S26Logos.astro';
 import S02Switch from '../components/sections/S02Switch.astro';
+import { SHOW_TESTIMONIALS } from '../lib/site';
 import S27Testimonials from '../components/sections/S27Testimonials.astro';
 import S09CtaBanner from '../components/sections/S09CtaBanner.astro';
 import { url } from '../lib/url';
@@ -41,8 +42,8 @@ import CtaButton from '../components/global/CtaButton.astro';
   <!-- S02 · Aiguillage B2C / B2B · Figma 39:3094 -->
   <S02Switch />
 
-  <!-- S27 · Témoignages défilants · Figma 503:517 -->
-  <S27Testimonials />
+  <!-- S27 · Témoignages défilants · Figma 503:517 · masqué tant qu'il n'y a pas de vrais témoignages -->
+  {SHOW_TESTIMONIALS && <S27Testimonials />}
 
   <!-- S09 · Bandeau CTA · Figma 39:3324 -->
   <S09CtaBanner title="Une mission à pourvoir ? Un créneau à prendre ?" text="Deux minutes suffisent pour commencer.">

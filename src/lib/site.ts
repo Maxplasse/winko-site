@@ -27,3 +27,6 @@ export const SOCIAL = {
   facebook: 'https://www.facebook.com/p/Winko-61591815674630/',
   instagram: 'https://www.instagram.com/winko_retail/',
 };
+
+/** Témoignages (S27) masqués tant qu'aucun vrai témoignage n'est fourni (Webflow : section en visibilité « off »). */
+export const SHOW_TESTIMONIALS = false;

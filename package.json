@@ -9,5 +9,8 @@
   },
   "dependencies": {
     "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "three": "^0.187.0"
   }
 }
