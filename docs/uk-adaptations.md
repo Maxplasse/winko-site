@@ -21,7 +21,7 @@ Tous les contenus juridiques du site UK sont aujourd'hui des traductions des tex
 ## 4. Maquettes et contenus marché (remplis provisoirement)
 - Maquette de paie S28 : £12.71/h, £192.30, £534, NI number (National Living Wage, holiday pay).
 - Exemples de missions, événements (Sunday Trading Act, Boxing Day, January sales), métiers (champ « nom féminin »), FAQ (4 réponses à rédiger, ciblage London).
-- **Panneau 3D du hero d'accueil** : textes « Vente » et « Trouver une mission. » incrustés dans la vidéo (`public/videos/panneau-scroll.mp4`, reprise de winko.io) → version UK « Retail » / « Find a shift. » à produire (voir journal).
+- **Panneau 3D du hero d'accueil** : textes « Vente » et « Trouver une mission. » incrustés dans la vidéo (`public/videos/panneau-scroll.mp4`, reprise de winko.io) → fait le 02/12 : panneau reconstruit en 3D, vidéo UK « Retail » / « Find a shift. » en place (voir journal).
 
 ## 5. Formulaires et données
 - Destination des formulaires et portail HubSpot UK ; options Subject / Number of stores ; pays (Ireland ?) ; e-mail partenariat (marketing@winko.io).
