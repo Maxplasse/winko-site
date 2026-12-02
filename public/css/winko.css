@@ -594,8 +594,11 @@ button { font: inherit; cursor: pointer; }
 .hero-split_frame { position: absolute; left: 2.5rem; top: 8.75rem; width: 35rem; height: 31.25rem; border-radius: var(--radius-panel); background-color: var(--accent-default); }
 .hero-split_image { position: absolute; left: 5.625rem; top: 0; width: 28.75rem; height: 38.75rem; object-fit: cover; }
 
-/* S03 · Chiffres clés (chiffres à valider par Manpower) */
-.stats_list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+/* S03 · Chiffres clés (collection Chiffres clés, 4 ou 5 items : une colonne par chiffre) */
+.stats_component { display: flex; flex-direction: column; gap: 2.5rem; }
+.stats_header { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; max-width: 55rem; }
+.stats_list { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2rem; }
+.stats_source { margin: 0; font-size: 0.8125rem; color: var(--text-secondary); }
 .stats_item { display: flex; flex-direction: column; gap: 0.25rem; }
 .stats_number { font-family: var(--font-display); font-size: 4rem; line-height: 1; letter-spacing: -0.01em; color: var(--accent-default); }
 .stats_label { margin: 0; color: var(--text-secondary); }

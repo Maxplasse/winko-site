@@ -1,6 +1,7 @@
 [
-  { "id": "communaute", "valeur": "XX XXX", "libelle": "professionnels dans la communauté [à valider]", "source": null, "cible": "entreprises", "secteur": "retail", "ordre": 1 },
-  { "id": "delai-creneau", "valeur": "X min", "libelle": "pour pourvoir un créneau [à valider]", "source": null, "cible": "entreprises", "secteur": "retail", "ordre": 2 },
-  { "id": "note-moyenne", "valeur": "4,8 / 5", "libelle": "note moyenne des professionnels [à valider]", "source": null, "cible": "entreprises", "secteur": "retail", "ordre": 3 },
-  { "id": "missions-24-7", "valeur": "24/7", "libelle": "missions publiées à toute heure", "source": null, "cible": "entreprises", "secteur": "retail", "ordre": 4 }
+  { "id": "delai-recrutement", "valeur": "< 2 h", "libelle": "pour un recrutement réalisé, grâce à des professionnels déjà évalués", "source": "Winko, activité Retail France de septembre au 17 novembre 2026", "cible": "entreprises", "secteur": "retail", "ordre": 1 },
+  { "id": "satisfaction-client", "valeur": "100 %", "libelle": "de satisfaction client", "source": "Winko, activité Retail France de septembre au 17 novembre 2026", "cible": "entreprises", "secteur": "retail", "ordre": 2 },
+  { "id": "missions-pourvues", "valeur": "100 %", "libelle": "des missions pourvues", "source": "Winko, activité Retail France de septembre au 17 novembre 2026", "cible": "entreprises", "secteur": "retail", "ordre": 3 },
+  { "id": "marques-recommandent", "valeur": "24/26", "libelle": "missions viennent de marques qui ont recommandé", "source": "Winko, activité Retail France de septembre au 17 novembre 2026", "cible": "entreprises", "secteur": "retail", "ordre": 4 },
+  { "id": "creation-compte", "valeur": "< 5 min", "libelle": "pour créer votre compte, gratuitement et sans engagement", "source": "Winko, activité Retail France de septembre au 17 novembre 2026", "cible": "entreprises", "secteur": "retail", "ordre": 5 }
 ]

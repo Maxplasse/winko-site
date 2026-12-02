@@ -24,7 +24,7 @@ Sections : S20 Professionnels / Entreprises (cible de la page, 6 premiers par or
 
 ### Chiffres clés · `chiffres-cles.json`
 Valeur · Libellé · Source + date de la donnée (`source`) · Cible · Secteur.
-Section : S03 (Entreprises). Tous les chiffres sont « [à valider] ».
+Section : S03 (Entreprises), 5 chiffres (source : Winko, activité Retail France de septembre au 17 novembre 2026). Surtitre, titre et ligne « Source » = propriétés du composant S03.
 
 ### Exemples de missions · `exemples-missions.json`
 Pastille · Titre + rémunération (`titre`) · Description · Lieu + dates (`lieuDates`) · Libellé du bouton · Photo associée · Secteur.

@@ -1,19 +1,29 @@
 ---
-// S03 · Chiffres clés · Figma 39:3116 · CMS : collection Chiffres clés (cible de la page + secteur)
+// S03 · Chiffres clés · Figma 39:3116 · CMS : collection Chiffres clés (cible de la page + secteur, tri Ordre)
+// Props (= Component Webflow) : surtitre, titre, source (texte libre, facultatifs).
 import type { CollectionEntry } from 'astro:content';
-interface Props { items: CollectionEntry<'chiffresCles'>[] }
-const { items } = Astro.props;
+interface Props { items: CollectionEntry<'chiffresCles'>[]; tag?: string; title?: string; source?: string }
+const { items, tag, title, source } = Astro.props;
 ---
-<!-- S03 · Chiffres clés · Figma 39:3116 · CMS : collection Chiffres clés (cible de la page + secteur) -->
+<!-- S03 · Chiffres clés · Figma 39:3116 · CMS : collection Chiffres clés (cible de la page + secteur, tri Ordre) -->
 <section class="section_stats">
   <div class="padding-global">
     <div class="container-large">
       <div class="padding-section-small">
-        <dl class="stats_list">
-          {items.map(({ data: s }) => (
-            <div class="stats_item"><dt class="stats_number">{s.valeur}</dt><dd class="stats_label">{s.libelle}</dd></div>
-          ))}
-        </dl>
+        <div class="stats_component">
+          {(tag || title) && (
+            <div class="stats_header">
+              {tag && <span class="tag">{tag}</span>}
+              {title && <h2 class="heading-style-h2">{title}</h2>}
+            </div>
+          )}
+          <dl class="stats_list">
+            {items.map(({ data: s }) => (
+              <div class="stats_item"><dt class="stats_number">{s.valeur}</dt><dd class="stats_label">{s.libelle}</dd></div>
+            ))}
+          </dl>
+          {source && <p class="stats_source">Source : {source}</p>}
+        </div>
       </div>
     </div>
   </div>
