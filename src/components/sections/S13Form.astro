@@ -18,19 +18,11 @@ import { url } from '../../lib/url';
             <div class="form_field"><label class="form_label" for="email">Email professionnel</label><input class="form_input" id="email" name="email" type="email" placeholder="camille@enseigne.fr" autocomplete="email" required></div>
             <div class="form_field"><label class="form_label" for="entreprise">Entreprise</label><input class="form_input" id="entreprise" name="entreprise" placeholder="Ex. Maison Dupont" autocomplete="organization" required></div>
           </div>
-          <div class="form_row">
-            <div class="form_field"><label class="form_label" for="objet">Objet</label>
-              <select class="form_input" id="objet" name="objet" required>
-                <option value="" disabled selected>Sélectionner</option>
-                <option>[Options à définir dans HubSpot]</option>
-              </select>
-            </div>
-            <div class="form_field"><label class="form_label" for="pays">Pays</label>
-              <select class="form_input" id="pays" name="pays">
-                <option selected>France</option>
-                <option>Royaume-Uni</option>
-              </select>
-            </div>
+          <div class="form_field"><label class="form_label" for="pays">Pays</label>
+            <select class="form_input" id="pays" name="pays">
+              <option selected>France</option>
+              <option>Royaume-Uni</option>
+            </select>
           </div>
           <div class="form_field"><label class="form_label" for="message">Message</label><textarea class="form_input" id="message" name="message" placeholder="Votre message"></textarea></div>
           <p class="form_legal">En envoyant ce formulaire, vous acceptez notre <a href={url('/confidentialite')}>politique de confidentialité</a>. [texte RGPD à valider]</p>

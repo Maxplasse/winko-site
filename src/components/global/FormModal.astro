@@ -35,16 +35,10 @@ const {
             <input class="form-modal_input" name="email" type="email" placeholder="Email professionnel*" aria-label="Email professionnel" autocomplete="email" required>
             <input class="form-modal_input" name="entreprise" placeholder="Entreprise*" aria-label="Entreprise" autocomplete="organization" required>
           </div>
-          <div class="form-modal_row">
-            <select class="form-modal_input" name="objet" aria-label="Objet" required>
-              <option value="" disabled selected>Objet*</option>
-              <option>[Options à définir dans HubSpot]</option>
-            </select>
-            <select class="form-modal_input" name="pays" aria-label="Pays">
-              <option selected>France</option>
-              <option>Royaume-Uni</option>
-            </select>
-          </div>
+          <select class="form-modal_input" name="pays" aria-label="Pays">
+            <option selected>France</option>
+            <option>Royaume-Uni</option>
+          </select>
           <textarea class="form-modal_input" name="message" placeholder="Message" aria-label="Message"></textarea>
         </>
       ) : (

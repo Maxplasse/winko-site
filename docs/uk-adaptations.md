@@ -116,7 +116,7 @@ Nous avons rempli ces contenus avec des valeurs adaptées au UK pour que les pag
   - En FR, les formulaires natifs Webflow envoient les réponses par e-mail à une adresse générique, en attendant HubSpot.
   - Pour le UK : quelle adresse générique ? HubSpot UK aura-t-il son propre portail ou des propriétés séparées ?
 - **Listes déroulantes.**
-  - Les options de « Subject » (Contact et popup B2B) et de « Number of stores » (landing pages) sont à définir, comme en FR.
+  - Les options de « Number of stores » (landing pages) sont à définir, comme en FR. (Le champ « Subject » a été retiré le 03/12.)
   - Pour « Country », nous avons mis United Kingdom par défaut, puis France. Faut-il ajouter Ireland ou d'autres pays ?
 - **E-mail de partenariat.** La page Contact indique « A partnership enquiry? Email us at marketing@winko.io ». Cette adresse est-elle valable pour les demandes UK ?
 
