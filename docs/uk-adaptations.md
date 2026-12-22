@@ -63,7 +63,7 @@ Ces éléments viennent tous du marché français. Les traduire ne les rend pas 
 
 - **Chiffres clés** (page Businesses, section « In figures »).
   - Les 5 chiffres (< 2 h, 100 % de satisfaction, 100 % des missions pourvues, 24/26, < 5 min) portent sur **l'Île-de-France**. Source : « Winko, activité Retail France de septembre au 17 novembre 2026 ».
-  - Sur le site UK, il ne reste aujourd'hui que des chiffres provisoires.
+  - **Fait le 22/12** : le site UK reprend les 5 chiffres FR traduits, avec le titre « Our first results in France » et la source « Winko, Retail activity in France (Paris region), September to 17 November 2026 ». À remplacer par des chiffres UK quand Winko en aura.
   - Trois options :
     - fournir des **chiffres UK** ;
     - **assumer** des chiffres français avec un titre explicite (« Our first results in France ») ;
